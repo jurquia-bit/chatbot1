@@ -20,29 +20,39 @@ Este proyecto es un chatbot de inteligencia artificial que utiliza la técnica *
    pip install -r requirements.txt
    ```
 
-## 📖 Uso
+## 📖 Uso y Portabilidad
 
-### Paso 1: Preparar la información
-Coloca todos tus archivos `.pdf` y `.txt` en la carpeta `docs/`.
+Si descargas este proyecto en una nueva computadora, sigue estos pasos para activarlo:
 
-### Paso 2: Entrenar el cerebro local
-Ejecuta el script de ingesta para que la IA lea y procese tus documentos:
+### Paso 1: Preparar el entorno
+Instala las dependencias necesarias:
+```bash
+pip install -r requirements.txt
+```
+
+### Paso 2: Documentos y Cerebro (RAG)
+1. Coloca tus archivos `.pdf` o `.txt` en la carpeta `docs/`.
+2. Ejecuta el script de "ingesta". Esto procesará tus documentos y creará la base de datos local (`vectorstore`) necesaria para que la IA pueda responder:
 ```bash
 python ingest.py
 ```
+> [!NOTE]
+> La carpeta `vectorstore` no se sube a GitHub por seguridad y peso, por lo que siempre debes ejecutar este paso al cambiar de PC o añadir nuevos documentos.
 
 ### Paso 3: Iniciar el Chatbot
 Lanza la interfaz visual:
 ```bash
 streamlit run app.py
 ```
+> [!TIP]
+> La primera vez que lo inicies, el sistema descargará automáticamente el modelo de IA (**Phi-3**) si no lo encuentra. Esto puede tardar unos minutos dependiendo de tu conexión.
 
 ## 🧠 Componentes Técnicos
-- **LLM:** GPT4All (Mistral OpenOrca) ejecutándose localmente.
-- **Embeddings:** Sentence Transformers (`all-MiniLM-L6-v2`) para vectorización local.
-- **Vector Store:** ChromaDB para almacenamiento y búsqueda rápida.
+- **LLM:** GPT4All (Phi-3 Mini) descargado automáticamente al inicio.
+- **Embeddings:** HuggingFace (`all-MiniLM-L6-v2`) para vectorización local.
+- **Vector Store:** ChromaDB (Almacenamiento local persistente).
 - **Orquestación:** LangChain.
 - **Interfaz:** Streamlit con diseño premium.
 
 ---
-*Desarrollado con ❤️ por Antigravity*
+*Desarrollado con ❤️ para un entorno 100% privado y local.*
